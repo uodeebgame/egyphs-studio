@@ -180,8 +180,8 @@ function App() {
       setSelectedGame(null);
     } else if (clean.startsWith('/games/')) {
       const parts = clean.split('/');
-      const id = parts[1];
-      const subPath = parts.slice(2).join('/');
+      const id = parts[2];
+      const subPath = parts.slice(3).join('/');
       if (subPath === 'privacy-policy') {
         const game = games.find((g) => g.id === id);
         setSelectedGame(game ?? null);
