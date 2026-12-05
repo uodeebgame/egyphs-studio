@@ -1,0 +1,5 @@
+# Egyphs Entertainment app-ads.txt
+# AdMob domain verification for Google Play Console & AdMob crawlers
+# TODO: Replace pub-XXXXXXXXXXXXXXXX with your real 16-digit AdMob Publisher ID
+# from AdMob -> Settings -> Account Information
+google.com,  pub-4489770480754566, DIRECT, f08c47fec0942fa0

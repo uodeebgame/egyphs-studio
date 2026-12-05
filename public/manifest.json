@@ -1,0 +1,26 @@
+{
+  "name": "Egyphs Entertainment",
+  "short_name": "Egyphs Studio",
+  "description": "Egyphs Entertainment creates engaging mobile games celebrating Arabic culture. Download our quiz games, trivia apps, and educational games for Android.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "lang": "en-US",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/logo-250-150.png",
+      "sizes": "250x150",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/egyphs-logo-new-trans.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

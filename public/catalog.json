@@ -1,0 +1,51 @@
+{
+  "studio": "Egyphs Entertainment",
+  "developerId": "5477578670606209861",
+  "developerPage": "https://play.google.com/store/apps/dev?id=5477578670606209861",
+  "games": [
+    {
+      "id": "film-arabi",
+      "packageName": "com.mohammadallam.fylmrby",
+      "title_en": "Film Arabi",
+      "title_ar": "فيلم عربي",
+      "shortDesc_en": "Arabic cinema trivia game with classic and modern films.",
+      "shortDesc_ar": "لعبة ترفيهية عن السينما العربية بأفلام كلاسيكية وحديثة.",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.fylmrby",
+      "iconUrl": "",
+      "category": "Trivia"
+    },
+    {
+      "id": "min-dah",
+      "packageName": "com.mohammadallam.myndhblshkhsytlsh",
+      "title_en": "Who Is This: Famous Characters Game",
+      "title_ar": "مين ده: لعبة الشخصيات المشهورة",
+      "shortDesc_en": "Guess famous personalities and celebrities in this character recognition game.",
+      "shortDesc_ar": "خمن الشخصيات المشهورة والمشاهير في لعبة تمييز الشخصيات.",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.myndhblshkhsytlsh",
+      "iconUrl": "",
+        "category": "Celebrity Quiz"
+    },
+    {
+      "id": "movie-challenge",
+      "packageName": "com.mohammadallam.moviechallenge",
+      "title_en": "Movie Challenge Quiz",
+      "title_ar": "تحدي الأفلام",
+      "shortDesc_en": "International movie trivia covering Hollywood, Bollywood, and world cinema.",
+      "shortDesc_ar": "أسئلة أفلام عالمية تغطي هوليوود وبوليوود والسينما العالمية.",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.moviechallenge",
+      "iconUrl": "",
+      "category": "Trivia"
+    },
+    {
+      "id": "better-english",
+      "packageName": "com.mohammadallam.betterenglishapp",
+      "title_en": "Better English: Language Quiz",
+      "title_ar": "إنجليزية أفضل",
+      "shortDesc_en": "Improve your English with grammar, vocabulary, and pronunciation quizzes.",
+      "shortDesc_ar": "حسن لغتك الإنجليزية باختبارات قواعد ومفردات ونطق شاملة.",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.betterenglishapp",
+      "iconUrl": "",
+      "category": "Educational"
+    }
+  ]
+}

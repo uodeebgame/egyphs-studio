@@ -1,0 +1,23 @@
+studio: Egyphs Entertainment
+developer_id: "5477578670606209861"
+product_slug: "egyphs-studio"
+product_type: app
+stack: capacitor
+name_en: "Egyphs Studio"
+name_ar: "استوديو أقيبس"
+application_id: "com.egyphs.studio"
+version_name: "1.0.0"
+version_code: 1
+min_sdk: 24
+compile_sdk: 36
+target_sdk: 36
+privacy_url: "https://egyphs-entertainment.web.app/privacy"
+support_url: "https://egyphs-entertainment.web.app/"
+catalog_url: "https://egyphs-entertainment.web.app/catalog.json"
+supported_locales: [en-US, ar]
+play_track: internal
+monetization:
+  rewarded_ads: opt_in_only
+  interstitial_ads: disabled
+  banner_ads: disabled
+  remove_ads_iap: optional

@@ -1,0 +1,24 @@
+{
+  "studio": "Egyphs Entertainment",
+  "brand": {
+    "name_en": "Egyphs Entertainment",
+    "name_ar": "أقيبس إنترتينمنت",
+    "slug": "egyphs-studio",
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF",
+      "accent": "#FFD700"
+    },
+    "typography": {
+      "heading": "system-ui, sans-serif",
+      "body": "system-ui, sans-serif",
+      "arabic": "system-ui, sans-serif"
+    },
+    "logo": {
+      "path": "egyphs-logo-new-trans.png",
+      "splash": "egyphs-logo-new-trans.png"
+    }
+  },
+  "rtl_support": true,
+  "locales": ["en-US", "ar"]
+}

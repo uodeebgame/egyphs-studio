@@ -1,8 +1,23 @@
-import React, { useState } from 'react';
-import { Shield, Mail, Phone, MapPin, Calendar, Users, Database, Lock, Eye, Settings, AlertTriangle, Download, Star, Globe, Menu, X, ChevronDown, ExternalLink, Play, Award, Smartphone, Gamepad as GamepadIcon, Languages, Heart } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Shield, Mail, Users, Download, Star, Globe, Menu, X, ChevronDown, ExternalLink, Award, Heart } from 'lucide-react';
 
 // Game data based on your actual apps
-const games = [
+interface Game {
+  id: string;
+  titleAr: string;
+  titleEn: string;
+  category: string;
+  description: string;
+  descriptionAr: string;
+  playStoreId: string;
+  downloads: string;
+  rating: number;
+  icon: string;
+  screenshots: string[];
+  features: string[];
+}
+
+const games: Game[] = [
   {
     id: 'film-arabi',
     titleAr: 'فيلم عربي',
@@ -14,7 +29,7 @@ const games = [
     downloads: '10,000+',
     rating: 4.5,
     icon: '🎬',
-    screenshots: ['/screenshots/film-arabi-1.jpg', '/screenshots/film-arabi-2.jpg'],
+    screenshots: ['/screenshots/film-arabi-1.svg', '/screenshots/film-arabi-2.svg'],
     features: ['Arabic Cinema Trivia', 'Multiple Difficulty Levels', 'Offline Play', 'Achievement System']
   },
   {
@@ -28,7 +43,7 @@ const games = [
     downloads: '5,000+',
     rating: 4.7,
     icon: '📚',
-    screenshots: ['/screenshots/better-english-1.jpg', '/screenshots/better-english-2.jpg'],
+    screenshots: ['/screenshots/better-english-1.svg', '/screenshots/better-english-2.svg'],
     features: ['Grammar Lessons', 'Vocabulary Builder', 'Pronunciation Guide', 'Progress Tracking']
   },
   {
@@ -42,7 +57,7 @@ const games = [
     downloads: '8,000+',
     rating: 4.3,
     icon: '🎭',
-    screenshots: ['/screenshots/movie-challenge-1.jpg', '/screenshots/movie-challenge-2.jpg'],
+    screenshots: ['/screenshots/movie-challenge-1.svg', '/screenshots/movie-challenge-2.svg'],
     features: ['International Movies', 'Actor Recognition', 'Movie Quotes', 'Leaderboards']
   },
   {
@@ -56,7 +71,7 @@ const games = [
     downloads: '15,000+',
     rating: 4.6,
     icon: '👤',
-    screenshots: ['/screenshots/min-dah-1.jpg', '/screenshots/min-dah-2.jpg'],
+    screenshots: ['/screenshots/min-dah-1.svg', '/screenshots/min-dah-2.svg'],
     features: ['Celebrity Recognition', 'Historical Figures', 'Hint System', 'Daily Challenges']
   }
 ];
@@ -71,8 +86,8 @@ const navigationItems = [
 
 function App() {
   const [currentSection, setCurrentSection] = useState('home');
-  const [selectedGame, setSelectedGame] = useState(null);
-  const [selectedPrivacyPolicy, setSelectedPrivacyPolicy] = useState(null);
+  const [selectedGame, setSelectedGame] = useState<Game | null>(null);
+  const [selectedPrivacyPolicy, setSelectedPrivacyPolicy] = useState<string | null>(null);
   const [language, setLanguage] = useState('en');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactForm, setContactForm] = useState({
@@ -81,34 +96,106 @@ function App() {
     subject: 'General',
     message: ''
   });
+  const [contactStatus, setContactStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
   const isRTL = language === 'ar';
 
-  const scrollToSection = (sectionId) => {
-    setCurrentSection(sectionId);
-    setSelectedGame(null);
-    setSelectedPrivacyPolicy(null);
+  const navigateTo = (path: string) => {
+    window.history.pushState({}, '', path);
+    handleRoute(path);
     setMobileMenuOpen(false);
   };
 
-  const showGameDetails = (game) => {
-    setSelectedGame(game);
-    setCurrentSection('game-details');
+  const handleRoute = (path: string) => {
+    const clean = path === '/' ? 'home' : path;
+    if (clean === 'home') {
+      setCurrentSection('home');
+      setSelectedGame(null);
+      setSelectedPrivacyPolicy(null);
+    } else if (clean === '/games') {
+      setCurrentSection('games');
+      setSelectedGame(null);
+      setSelectedPrivacyPolicy(null);
+    } else if (clean.startsWith('/games/')) {
+      const id = clean.slice('/games/'.length);
+      const game = games.find((g) => g.id === id);
+      setSelectedGame(game ?? null);
+      setCurrentSection(game ? 'game-details' : 'games');
+      setSelectedPrivacyPolicy(null);
+    } else if (clean === '/about') {
+      setCurrentSection('about');
+      setSelectedGame(null);
+      setSelectedPrivacyPolicy(null);
+    } else if (clean === '/privacy' || clean === '/privacy-policy') {
+      setCurrentSection('privacy');
+      setSelectedGame(null);
+      setSelectedPrivacyPolicy(null);
+    } else if (clean === '/contact') {
+      setCurrentSection('contact');
+      setSelectedGame(null);
+      setSelectedPrivacyPolicy(null);
+    } else {
+      setCurrentSection('home');
+      setSelectedGame(null);
+      setSelectedPrivacyPolicy(null);
+    }
   };
 
-  const showPrivacyPolicy = (gameId) => {
+  const scrollToSection = (sectionId: string) => {
+    navigateTo(`/${sectionId}`);
+  };
+
+  const showGameDetails = (game: Game) => {
+    navigateTo(`/games/${game.id}`);
+  };
+
+  const showPrivacyPolicy = (gameId: string) => {
     setSelectedPrivacyPolicy(gameId);
     setCurrentSection('privacy-policy');
   };
 
-  const handleContactSubmit = (e) => {
+  // TODO: Replace the Formspree endpoint below with your own form action URL.
+  // Get a free endpoint at https://formspree.io and set CONTACT_FORM_ENDPOINT.
+  const CONTACT_FORM_ENDPOINT = import.meta.env.VITE_CONTACT_FORM_ENDPOINT || 'https://formspree.io/f/YOUR_FORM_ID_HERE';
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    alert(language === 'ar' ? 'تم إرسال رسالتك بنجاح!' : 'Message sent successfully!');
-    setContactForm({ name: '', email: '', subject: 'General', message: '' });
+    setContactStatus('sending');
+
+    try {
+      const response = await fetch(CONTACT_FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: contactForm.name,
+          email: contactForm.email,
+          subject: contactForm.subject,
+          message: contactForm.message
+        })
+      });
+
+      if (response.ok) {
+        setContactStatus('success');
+        setContactForm({ name: '', email: '', subject: 'General', message: '' });
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch {
+      // Endpoint not yet configured (placeholder) — log locally so nothing is lost.
+      console.warn('Contact form endpoint not configured. Submission payload:', contactForm);
+      setContactStatus('error');
+    }
   };
 
-  const t = (en, ar) => language === 'ar' ? ar : en;
+  const t = (en: string, ar: string) => language === 'ar' ? ar : en;
+
+  // Route-based navigation (supports direct links like /games/film-arabi)
+  useEffect(() => {
+    handleRoute(window.location.pathname);
+    const onPopState = () => handleRoute(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // Header Component
   const Header = () => (
@@ -407,12 +494,24 @@ function App() {
                     {t('Screenshots', 'لقطات الشاشة')}
                   </h3>
                   <div className="space-y-4">
-                    <div className="bg-gray-200 rounded-xl h-64 flex items-center justify-center">
-                      <Smartphone className="w-16 h-16 text-gray-400" />
-                    </div>
-                    <div className="bg-gray-200 rounded-xl h-64 flex items-center justify-center">
-                      <GamepadIcon className="w-16 h-16 text-gray-400" />
-                    </div>
+                    {selectedGame.screenshots.map((screenshot, index) => (
+                      <img
+                        key={index}
+                        src={screenshot}
+                        alt={`${t(selectedGame.titleEn, selectedGame.titleAr)} screenshot ${index + 1}`}
+                        className="rounded-xl w-full h-64 object-cover bg-gray-200"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src =
+                            'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23e5e7eb"/><text x="50%" y="50%" font-family="system-ui" font-size="14" fill="%239ca3af" dominant-baseline="middle" text-anchor="middle">Screenshot coming soon</text></svg>';
+                        }}
+                      />
+                    ))}
+                    {selectedGame.screenshots.length === 0 && (
+                      <div className="bg-gray-200 rounded-xl h-64 flex items-center justify-center text-gray-400 text-sm">
+                        {t('No screenshots available', 'لا توجد لقطات شاشة متاحة')}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -537,7 +636,7 @@ function App() {
                   </p>
                   <div className="mt-4 bg-blue-800/30 rounded-lg p-4">
                     <p className="text-blue-100 text-sm">
-                      {t('Last Updated: January 2025', 'آخر تحديث: يناير 2025')}
+                      {t('Last Updated: December 2026', 'آخر تحديث: ديسمبر 2026')}
                     </p>
                   </div>
                 </div>
@@ -650,8 +749,7 @@ function App() {
                     </p>
                     <div className="bg-gray-50 rounded-lg p-4">
                       <p className="text-gray-700">
-                        <strong>{t('Email:', 'البريد الإلكتروني:')}</strong> uodeeb@gmail.com<br />
-                        <strong>{t('Phone:', 'الهاتف:')}</strong> +20 10 18069092
+                        <strong>{t('Email:', 'البريد الإلكتروني:')}</strong> uodeebgame@gmail.com
                       </p>
                     </div>
                   </section>
@@ -693,7 +791,7 @@ function App() {
                     </p>
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-gray-500">
-                        {t('Last updated: January 2025', 'آخر تحديث: يناير 2025')}
+                        {t('Last updated: December 2026', 'آخر تحديث: ديسمبر 2026')}
                       </span>
                       <ExternalLink className="w-4 h-4 text-gray-400" />
                     </div>
@@ -738,19 +836,7 @@ function App() {
                   <h4 className="font-semibold text-gray-900">
                     {t('Email', 'البريد الإلكتروني')}
                   </h4>
-                  <p className="text-gray-600">uodeeb@gmail.com</p>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-4" dir={isRTL ? 'rtl' : 'ltr'}>
-                <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
-                  <Phone className="w-6 h-6 text-yellow-600" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-900">
-                    {t('Phone', 'الهاتف')}
-                  </h4>
-                  <p className="text-gray-600">+20 10 18069092</p>
+                  <p className="text-gray-600">uodeebgame@gmail.com</p>
                 </div>
               </div>
 
@@ -847,10 +933,25 @@ function App() {
 
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-yellow-600 to-orange-600 text-white px-8 py-4 rounded-xl font-semibold hover:from-yellow-700 hover:to-orange-700 transition-all duration-300"
+                  disabled={contactStatus === 'sending'}
+                  className={`w-full px-8 py-4 rounded-xl font-semibold transition-all duration-300 ${contactStatus === 'sending' ? 'bg-gray-400 text-white cursor-not-allowed' : 'bg-gradient-to-r from-yellow-600 to-orange-600 text-white hover:from-yellow-700 hover:to-orange-700'}`}
                 >
-                  {t('Send Message', 'إرسال الرسالة')}
+                  {contactStatus === 'sending'
+                    ? t('Sending...', 'جاري الإرسال...')
+                    : contactStatus === 'success'
+                    ? t('Message Sent!', 'تم إرسال الرسالة!')
+                    : t('Send Message', 'إرسال الرسالة')}
                 </button>
+                {contactStatus === 'success' && (
+                  <p className="mt-3 text-sm text-green-600 text-center font-medium">
+                    {t('Your message has been sent successfully.', 'تم إرسال رسالتك بنجاح.')}
+                  </p>
+                )}
+                {contactStatus === 'error' && (
+                  <p className="mt-3 text-sm text-red-600 text-center font-medium">
+                    {t('Failed to send. Please email us directly.', 'فشل الإرسال. يرجى مراسلتنا مباشرةً.')}
+                  </p>
+                )}
               </div>
             </form>
           </div>
@@ -887,16 +988,19 @@ function App() {
           <div>
             <h4 className="text-lg font-semibold mb-4">{t('Quick Links', 'روابط سريعة')}</h4>
             <ul className="space-y-2">
-              {navigationItems.map((item) => (
-                <li key={item.id}>
-                  <button
-                    onClick={() => scrollToSection(item.id)}
-                    className="text-gray-400 hover:text-white transition-colors"
-                  >
-                    {t(item.label, item.labelAr)}
-                  </button>
-                </li>
-              ))}
+              <li>
+                <a href="/privacy" className="text-gray-400 hover:text-white transition-colors">
+                  {t('Privacy Policy', 'سياسة الخصوصية')}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/delete-data"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  {t('Delete My Data', 'حذف بياناتي')}
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -923,19 +1027,28 @@ function App() {
               © 2025 Egyphs Entertainment. {t('All rights reserved.', 'جميع الحقوق محفوظة.')}
             </div>
             <div className="flex items-center space-x-6">
-              <button
-                onClick={() => scrollToSection('privacy')}
+              <a
+                href="/privacy"
                 className="text-gray-400 hover:text-white text-sm transition-colors"
               >
                 {t('Privacy Policy', 'سياسة الخصوصية')}
-              </button>
+              </a>
               <span className="text-gray-600">|</span>
-              <button
-                onClick={() => scrollToSection('contact')}
+              <a
+                href="/delete-data"
                 className="text-gray-400 hover:text-white text-sm transition-colors"
               >
-                {t('Contact', 'اتصل بنا')}
-              </button>
+                {t('Delete My Data', 'حذف بياناتي')}
+              </a>
+              <span className="text-gray-600">|</span>
+              <a
+                href="https://play.google.com/store/apps/dev?id=5477578670606209861"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white text-sm transition-colors"
+              >
+                {t('Our Games on Play', 'ألعابنا على جوجل بلاي')}
+              </a>
             </div>
           </div>
         </div>

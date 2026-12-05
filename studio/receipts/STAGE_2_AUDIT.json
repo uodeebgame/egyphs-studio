@@ -1,0 +1,10 @@
+{
+  "studio": "Egyphs Entertainment",
+  "product_slug": "egyphs-studio",
+  "stage": "STAGE_2_AUDIT",
+  "status": "PASSED",
+  "timestamp": "2026-12-05T10:37:18Z",
+  "git_sha": "26c07c8",
+  "verified_at": "2026-12-05T10:37:18Z",
+  "artifacts": ["dist/index.html","dist/assets/index-CTW0f6Af.js","dist/assets/index-WYkCpvT4.css","src/App.tsx","public/privacy.html","public/robots.txt","public/sitemap.xml","public/manifest.json","public/screenshots/"]
+}
