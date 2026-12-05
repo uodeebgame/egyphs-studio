@@ -1066,13 +1066,13 @@ function App() {
             <h4 className="text-lg font-semibold mb-4">{t('Quick Links', 'روابط سريعة')}</h4>
             <ul className="space-y-2">
               <li>
-                <a href="/privacy" className="text-gray-400 hover:text-white transition-colors">
+                <a href="https://egyphs-entertainment.web.app/privacy" className="text-gray-400 hover:text-white transition-colors">
                   {t('Privacy Policy', 'سياسة الخصوصية')}
                 </a>
               </li>
               <li>
                 <a
-                  href="/delete-data"
+                  href="https://egyphs-entertainment.web.app/delete-data"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   {t('Delete My Data', 'حذف بياناتي')}
@@ -1105,14 +1105,14 @@ function App() {
             </div>
             <div className="flex items-center space-x-6">
               <a
-                href="/privacy"
+                href="https://egyphs-entertainment.web.app/privacy"
                 className="text-gray-400 hover:text-white text-sm transition-colors"
               >
                 {t('Privacy Policy', 'سياسة الخصوصية')}
               </a>
               <span className="text-gray-600">|</span>
               <a
-                href="/delete-data"
+                href="https://egyphs-entertainment.web.app/delete-data"
                 className="text-gray-400 hover:text-white text-sm transition-colors"
               >
                 {t('Delete My Data', 'حذف بياناتي')}
