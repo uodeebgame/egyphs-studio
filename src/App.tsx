@@ -31,7 +31,7 @@ const games: Game[] = [
     rating: 4.5,
     icon: '🎬',
     iconImage: '/icons/film-arabi.png',
-    screenshots: ['/screenshots/film-arabi-1.png', '/screenshots/film-arabi-2.png'],
+    screenshots: ['/screenshots/film-arabi/film-arabi-1.png'],
     features: ['Arabic Cinema Trivia', 'Multiple Difficulty Levels', 'Offline Play', 'Achievement System']
   },
   {
@@ -46,7 +46,7 @@ const games: Game[] = [
     rating: 4.7,
     icon: '📚',
     iconImage: '/icons/better-english.png',
-    screenshots: ['/screenshots/better-english-1.png', '/screenshots/better-english-2.png'],
+    screenshots: ['/screenshots/better-english/scr1.png'],
     features: ['Grammar Lessons', 'Vocabulary Builder', 'Pronunciation Guide', 'Progress Tracking']
   },
   {
@@ -61,7 +61,7 @@ const games: Game[] = [
     rating: 4.3,
     icon: '🎭',
     iconImage: '/icons/movie-challenge.png',
-    screenshots: ['/screenshots/movie-challenge-1.png', '/screenshots/movie-challenge-2.png'],
+    screenshots: ['/screenshots/movie-challenge/scr1.png'],
     features: ['International Movies', 'Actor Recognition', 'Movie Quotes', 'Leaderboards']
   },
   {
@@ -76,7 +76,7 @@ const games: Game[] = [
     rating: 4.6,
     icon: '👤',
     iconImage: '/icons/min-dah.png',
-    screenshots: ['/screenshots/min-dah-1.png', '/screenshots/min-dah-2.png'],
+    screenshots: ['/screenshots/min-dah/min-dah-1.png'],
     features: ['Celebrity Recognition', 'Historical Figures', 'Hint System', 'Daily Challenges']
   },
   {
@@ -126,7 +126,7 @@ const games: Game[] = [
   },
   {
     id: 'agala-qoddam',
-    titleAr: 'أغلى قدام',
+    titleAr: 'عجلة قدام',
     titleEn: 'Agala Qoddam',
     category: 'Casual',
     description: 'A casual game that puts the most valuable things first.',
@@ -152,7 +152,6 @@ const navigationItems = [
 function App() {
   const [currentSection, setCurrentSection] = useState('home');
   const [selectedGame, setSelectedGame] = useState<Game | null>(null);
-  const [selectedPrivacyPolicy, setSelectedPrivacyPolicy] = useState<string | null>(null);
   const [language, setLanguage] = useState('en');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactForm, setContactForm] = useState({
@@ -182,11 +181,20 @@ function App() {
       setSelectedGame(null);
       setSelectedPrivacyPolicy(null);
     } else if (clean.startsWith('/games/')) {
-      const id = clean.slice('/games/'.length);
-      const game = games.find((g) => g.id === id);
-      setSelectedGame(game ?? null);
-      setCurrentSection(game ? 'game-details' : 'games');
-      setSelectedPrivacyPolicy(null);
+      const parts = clean.split('/');
+      const id = parts[1];
+      const subPath = parts.slice(2).join('/');
+      if (subPath === 'privacy-policy') {
+        const game = games.find((g) => g.id === id);
+        setSelectedGame(game ?? null);
+        setSelectedPrivacyPolicy(game?.id ?? null);
+        setCurrentSection(game ? 'privacy-policy' : 'games');
+      } else {
+        const game = games.find((g) => g.id === id);
+        setSelectedGame(game ?? null);
+        setCurrentSection(game ? 'game-details' : 'games');
+        setSelectedPrivacyPolicy(null);
+      }
     } else if (clean === '/about') {
       setCurrentSection('about');
       setSelectedGame(null);
@@ -215,8 +223,7 @@ function App() {
   };
 
   const showPrivacyPolicy = (gameId: string) => {
-    setSelectedPrivacyPolicy(gameId);
-    setCurrentSection('privacy-policy');
+    navigateTo(`/games/${gameId}/privacy-policy`);
   };
 
   // TODO: Replace the Formspree endpoint below with your own form action URL.
@@ -474,25 +481,6 @@ function App() {
                     {t('Learn More', 'المزيد')}
                   </button>
                 </div>
-
-                {/* Screenshots */}
-                {game.screenshots.length > 0 && (
-                  <div className="mt-6 pt-6 border-t border-gray-100">
-                    <p className="text-sm font-medium text-gray-600 mb-3">
-                      {t('Screenshots', 'لقطات الشاشة')}
-                    </p>
-                    <div className="flex gap-3 overflow-x-auto pb-2">
-                      {game.screenshots.map((screenshot, idx) => (
-                        <img
-                          key={idx}
-                          src={screenshot}
-                          alt={`${t(game.titleEn, game.titleAr)} screenshot ${idx + 1}`}
-                          className="w-32 h-20 object-cover rounded-lg border border-gray-200"
-                        />
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           ))}
@@ -585,22 +573,23 @@ function App() {
                   <h3 className="text-xl font-semibold text-gray-900 mb-6">
                     {t('Screenshots', 'لقطات الشاشة')}
                   </h3>
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     {selectedGame.screenshots.map((screenshot, index) => (
-                      <img
-                        key={index}
-                        src={screenshot}
-                        alt={`${t(selectedGame.titleEn, selectedGame.titleAr)} screenshot ${index + 1}`}
-                        className="rounded-xl w-full h-64 object-cover bg-gray-200"
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.src =
-                            'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23e5e7eb"/><text x="50%" y="50%" font-family="system-ui" font-size="14" fill="%239ca3af" dominant-baseline="middle" text-anchor="middle">Screenshot coming soon</text></svg>';
-                        }}
-                      />
+                      <div key={index} className="rounded-2xl overflow-hidden bg-gray-100 shadow-sm border border-gray-200">
+                        <img
+                          src={screenshot}
+                          alt={`${t(selectedGame.titleEn, selectedGame.titleAr)} screenshot ${index + 1}`}
+                          className="w-full h-auto object-cover max-h-[500px] aspect-[16/9]"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.src =
+                              'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="%23e5e7eb"/><text x="50%" y="50%" font-family="system-ui" font-size="16" fill="%239ca3af" dominant-baseline="middle" text-anchor="middle">Screenshot coming soon</text></svg>';
+                          }}
+                        />
+                      </div>
                     ))}
                     {selectedGame.screenshots.length === 0 && (
-                      <div className="bg-gray-200 rounded-xl h-64 flex items-center justify-center text-gray-400 text-sm">
+                      <div className="bg-gray-200 rounded-2xl h-[360px] flex items-center justify-center text-gray-400 text-sm aspect-[16/9]">
                         {t('No screenshots available', 'لا توجد لقطات شاشة متاحة')}
                       </div>
                     )}
@@ -700,19 +689,19 @@ function App() {
 
   // Privacy Policy Section
   const PrivacyPolicySection = () => {
-    const game = selectedPrivacyPolicy ? games.find(g => g.id === selectedPrivacyPolicy) : null;
+    const game = selectedGame;
 
     return (
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-6">
-          {selectedPrivacyPolicy ? (
+          {selectedGame ? (
             <>
               <button
-                onClick={() => scrollToSection('privacy')}
+                onClick={() => scrollToSection('games')}
                 className="mb-8 flex items-center space-x-2 text-yellow-600 hover:text-yellow-700 transition-colors"
               >
                 <ChevronDown className="w-5 h-5 rotate-90" />
-                <span>{t('Back to Privacy Policies', 'العودة لسياسات الخصوصية')}</span>
+                <span>{t('Back to Game', 'العودة للعبة')}</span>
               </button>
 
               <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
