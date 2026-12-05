@@ -1,0 +1,91 @@
+Number,Stage,Category,Question Format,Question,Correct Answer
+1,Beginner,Grammar,True or False,"""She has two sisters and a brother.""",TRUE
+2,Beginner,Grammar,True or False,"""The sun rises in the west.""",FALSE
+3,Beginner,Grammar,True or False,"""My father is a doctor, and my mother is a lawyer.""",TRUE
+4,Beginner,Grammar,True or False,"""They were eating dinner when the phone rang.""",TRUE
+5,Beginner,Grammar,True or False,"""He don't like pizza.""",FALSE
+6,Beginner,Grammar,True or False,"""She will goes to the market later.""",FALSE
+7,Beginner,Grammar,True or False,"""I have been to Paris.""",TRUE
+8,Beginner,Grammar,True or False,"""The cat is sleeping on the bed.""",TRUE
+9,Beginner,Grammar,True or False,"""I can playing the guitar.""",FALSE
+10,Beginner,Grammar,True or False,"""We had a great time at the party yesterday.""",TRUE
+11,Beginner,Grammar,True or False,"""The dog can flies.""",FALSE
+12,Beginner,Grammar,True or False,"""She is cooking dinner right now.""",TRUE
+13,Beginner,Grammar,True or False,"""My sister and I is going to the store.""",FALSE
+14,Beginner,Grammar,True or False,"""We have lived here since five years.""",FALSE
+15,Beginner,Grammar,True or False,"""He don't know the answer.""",FALSE
+16,Beginner,Grammar,True or False,"""She usually don't drink coffee.""",FALSE
+17,Beginner,Grammar,True or False,"""I am happy because I get a new job.""",TRUE
+18,Beginner,Grammar,True or False,"""The students is studying for the exam.""",FALSE
+19,Beginner,Grammar,True or False,"""My brother don't like to play sports.""",FALSE
+20,Beginner,Grammar,True or False,"""They have lived in this city all their lives.""",TRUE
+21,Beginner,Grammar,True or False,"""She has two cats and a dog.""",TRUE
+22,Beginner,Grammar,True or False,"""The moon is bigger than the sun.""",FALSE
+23,Beginner,Grammar,True or False,"""We is going to the park tomorrow.""",FALSE
+24,Beginner,Grammar,True or False,"""I am not liking spicy food.""",FALSE
+25,Beginner,Grammar,True or False,"""He do not have any siblings.""",FALSE
+26,Beginner,Grammar,True or False,"""She don't like watching movies.""",FALSE
+27,Beginner,Grammar,True or False,"""They were playing basketball yesterday.""",TRUE
+28,Beginner,Grammar,True or False,"""The cat is sitting on the table.""",TRUE
+29,Beginner,Grammar,True or False,"""We can to swim in the lake.""",FALSE
+30,Beginner,Grammar,True or False,"""I have visited London last year.""",FALSE
+31,Intermediate,Grammar,True or False,"""He has been working on this project for five years.""",TRUE
+32,Intermediate,Grammar,True or False,"""The weather is so bad that we can't go outside.""",TRUE
+33,Intermediate,Grammar,True or False,"""She plays piano very well.""",TRUE
+34,Intermediate,Grammar,True or False,"""We have met each other before.""",TRUE
+35,Intermediate,Grammar,True or False,"""The train has leaving.""",FALSE
+36,Intermediate,Grammar,True or False,"""My sister and her husband is coming to visit.""",FALSE
+37,Intermediate,Grammar,True or False,"""I don't have much money, so I can't buy a new car.""",TRUE
+38,Intermediate,Grammar,True or False,"""He asked me if I have seen the movie.""",FALSE
+39,Intermediate,Grammar,True or False,"""We will be visiting our grandparents next weekend.""",TRUE
+40,Intermediate,Grammar,True or False,"""The children has finished their homework.""",FALSE
+41,Intermediate,Grammar,True or False,"""The company is making a new product, and it will launching next month.""",FALSE
+42,Intermediate,Grammar,True or False,"""Despite being tired, she keep working on the project.""",FALSE
+43,Intermediate,Grammar,True or False,"""The team has won every game, so they are in the finals.""",TRUE
+44,Intermediate,Grammar,True or False,"""After studying for hours, he finally understood the concept.""",TRUE
+45,Intermediate,Grammar,True or False,"""The book is too difficult for me, but I will read it anyway.""",TRUE
+46,Intermediate,Grammar,True or False,"""The movie was so boring that we leave halfway through.""",FALSE
+47,Intermediate,Grammar,True or False,"""My sister, who is a doctor, she works in the city hospital.""",FALSE
+48,Intermediate,Grammar,True or False,"""Despite the rain, they go for a walk every morning.""",FALSE
+49,Intermediate,Grammar,True or False,"""He has studied English for five years, but he still not fluent.""",FALSE
+50,Intermediate,Grammar,True or False,"""She said that she will come, but I don't believe her.""",TRUE
+51,Intermediate,Grammar,True or False,"""I will be visiting my grandparents last weekend.""",FALSE
+52,Intermediate,Grammar,True or False,"""Despite the traffic, we arrive on time.""",FALSE
+53,Intermediate,Grammar,True or False,"""She has never traveled to Europe, so she doesn't know much about it.""",TRUE
+54,Intermediate,Grammar,True or False,"""The cat is sitting on the sofa, and the dog is laying on the floor.""",TRUE
+55,Intermediate,Grammar,True or False,"""He didn't understand the question, so he asks for clarification.""",FALSE
+56,Intermediate,Grammar,True or False,"""She was born in Paris, and her family lived there for generations.""",FALSE
+57,Intermediate,Grammar,True or False,"""After finishing the project, he will taking a long vacation.""",FALSE
+58,Intermediate,Grammar,True or False,"""Despite feeling tired, he keep working on his assignment.""",FALSE
+59,Intermediate,Grammar,True or False,"""She said she has visited Italy, but I don't believe her.""",FALSE
+60,Intermediate,Grammar,True or False,"""The students has been studying for the exam all night.""",FALSE
+61,Advanced,Grammar,True or False,"""The concept of artificial intelligence is not evolving rapidly.""",FALSE
+62,Advanced,Grammar,True or False,"""Despite the challenges, they has successfully completed the project.""",FALSE
+63,Advanced,Grammar,True or False,"""Having been trained extensively, the team is ready for the competition.""",TRUE
+64,Advanced,Grammar,True or False,"""The novel's plot was too confusing, but the author resolved it effectively.""",TRUE
+65,Advanced,Grammar,True or False,"""She didn't knew about the surprise party planned for her.""",FALSE
+66,Advanced,Grammar,True or False,"""The experiment was so complex that only a few scientists understands it.""",FALSE
+67,Advanced,Grammar,True or False,"""Having finished the book, a sense of satisfaction overcame him.""",TRUE
+68,Advanced,Grammar,True or False,"""Despite the criticism, the movie has received numerous awards.""",TRUE
+69,Advanced,Grammar,True or False,"""The team were working on the project tirelessly, and they has achieved remarkable results.""",FALSE
+70,Advanced,Grammar,True or False,"""The results of the study were so shocking that the researchers couldn't believe it.""",TRUE
+71,Advanced,Grammar,True or False,"""Despite being tired, she continued to work diligently on the project.""",TRUE
+72,Advanced,Grammar,True or False,"""The novel was so interesting that I couldn't putting it down.""",FALSE
+73,Advanced,Grammar,True or False,"""Having completed the marathon, a sense of accomplishment overwhelmed the runner.""",TRUE
+74,Advanced,Grammar,True or False,"""The team are planning to launch their product next month.""",FALSE
+75,Advanced,Grammar,True or False,"""Despite the challenges, he was able to solving the complex mathematical problem.""",FALSE
+76,Advanced,Grammar,True or False,"""The results of the experiment were inconclusive, and the scientists couldn't drawing any conclusions.""",FALSE
+77,Advanced,Grammar,True or False,"""Having been informed about the changes, the employees were ready for the transition.""",TRUE
+78,Advanced,Grammar,True or False,"""Despite the rumors, the company has not been facing financial difficulties.""",TRUE
+79,Advanced,Grammar,True or False,"""The book was so intriguing that I read it in one sitting.""",TRUE
+80,Advanced,Grammar,True or False,"""Having completed the project, a feeling of satisfaction washed over the team.""",TRUE
+81,Advanced,Grammar,True or False,"""The concept of quantum computing are too complex for most people to understand.""",FALSE
+82,Advanced,Grammar,True or False,"""Despite the setbacks, the team has persisted and achieving their goals.""",FALSE
+83,Advanced,Grammar,True or False,"""Having traveled extensively, a deep appreciation for different cultures developed.""",TRUE
+84,Advanced,Grammar,True or False,"""The results of the survey was surprising, and the researchers are analyzing it carefully.""",FALSE
+85,Advanced,Grammar,True or False,"""Despite the challenges, the team was able to overcome and reach their objectives.""",TRUE
+86,Advanced,Grammar,True or False,"""Having been trained rigorously, the athlete is prepared for the upcoming competition.""",TRUE
+87,Advanced,Grammar,True or False,"""The novel's conclusion was so unexpected that it leaves readers in shock.""",TRUE
+88,Advanced,Grammar,True or False,"""Despite the criticisms, the movie has achieved considerable success.""",TRUE
+89,Advanced,Grammar,True or False,"""The results of the study were too complicated that even experts had difficulty understanding it.""",TRUE
+90,Advanced,Grammar,True or False,"""Having completed the project, a sense of accomplishment overcomes the entire team.""",TRUE

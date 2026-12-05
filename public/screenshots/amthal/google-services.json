@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "987356651930",
+    "project_id": "amthal-70d7a",
+    "storage_bucket": "amthal-70d7a.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:987356651930:android:bf7501ecf54b3ec34c9a23",
+        "android_client_info": {
+          "package_name": "com.mohammadallam.algzfmthl"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQfrfN5RCy7syle3OMCuKn__hOb5hiUx4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

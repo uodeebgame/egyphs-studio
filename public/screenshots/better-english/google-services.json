@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "472691819875",
+    "project_id": "better-english-6f130",
+    "storage_bucket": "better-english-6f130.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:472691819875:android:a8e7ecc4ad49f79d6fbf56",
+        "android_client_info": {
+          "package_name": "com.mohammadallam.betterenglishapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrdQBiNs7146-QE-rqefTkGy7tVyY22xo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
