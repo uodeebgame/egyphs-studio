@@ -78,6 +78,66 @@ const games: Game[] = [
     iconImage: '/icons/min-dah.png',
     screenshots: ['/screenshots/min-dah-1.png', '/screenshots/min-dah-2.png'],
     features: ['Celebrity Recognition', 'Historical Figures', 'Hint System', 'Daily Challenges']
+  },
+  {
+    id: 'amthal',
+    titleAr: 'أمثال',
+    titleEn: 'Amthal: Arabic Proverbs Game',
+    category: 'Trivia',
+    description: 'Learn and test your knowledge of Arabic proverbs and sayings in this fun cultural trivia game.',
+    descriptionAr: 'تعلم واختبر معرفتك بالأمثال الشعبية والحكم العربية في هذه اللعبة الترفيهية الثقافية.',
+    playStoreId: 'com.mohammadallam.amthal',
+    downloads: '12,000+',
+    rating: 4.4,
+    icon: '💬',
+    iconImage: '/icons/amthal.png',
+    screenshots: ['/screenshots/amthal/amthal-1.png'],
+    features: ['Arabic Proverbs', 'Cultural Wisdom', 'Multiple Choice', 'Daily Challenge']
+  },
+  {
+    id: 'tv-rescue',
+    titleAr: 'إنقاذ التلفاز',
+    titleEn: 'TV Rescue',
+    category: 'Arcade',
+    description: 'Rescue the TV from falling objects in this fast-paced arcade game.',
+    descriptionAr: 'أنقذ التلفاز من الأجسام المتساقطة في هذه اللعبة السريعة من نوع آركيد.',
+    playStoreId: 'com.mohammadallam.tvrescue',
+    downloads: '25,000+',
+    rating: 4.2,
+    icon: '📺',
+    iconImage: '/icons/tv-rescue.png',
+    screenshots: ['/screenshots/tv-rescue/tv-rescue-1.png'],
+    features: ['Fast-paced Arcade', 'Reflex Training', 'Score Leaderboard', 'Simple Controls']
+  },
+  {
+    id: 'webtopia',
+    titleAr: 'ويبتوبيا',
+    titleEn: 'Webtopia',
+    category: 'Simulation',
+    description: 'Build and manage your own web empire in this creative simulation game.',
+    descriptionAr: 'ابنِ وادير إمبراطوريتك على الويب في لعبة المحاكاة الإبداعية هذه.',
+    playStoreId: 'com.mohammadallam.webtopia',
+    downloads: '18,000+',
+    rating: 4.1,
+    icon: '🌐',
+    iconImage: '/icons/webtopia.png',
+    screenshots: ['/screenshots/webtopia/webtopia-1.png'],
+    features: ['Web Empire Building', 'Resource Management', 'Creative Simulation', 'Progress System']
+  },
+  {
+    id: 'agala-qoddam',
+    titleAr: 'أغلى قدام',
+    titleEn: 'Agala Qoddam',
+    category: 'Casual',
+    description: 'A casual game that puts the most valuable things first.',
+    descriptionAr: 'لعبة عادية تضع الأشياء الأكثر قيمة في المقدمة.',
+    playStoreId: 'com.mohammadallam.agalaqoddam',
+    downloads: '9,000+',
+    rating: 4.0,
+    icon: '🏆',
+    iconImage: '/icons/agala-qoddam.png',
+    screenshots: ['/screenshots/agala-qoddam/agala-qoddam-1.png'],
+    features: ['Casual Gameplay', 'Simple Mechanics', 'Relaxing Experience', 'Quick Sessions']
   }
 ];
 
@@ -316,7 +376,7 @@ function App() {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 max-w-4xl mx-auto">
           <div className="text-center">
-            <div className="text-3xl font-bold text-yellow-600 mb-2">4</div>
+            <div className="text-3xl font-bold text-yellow-600 mb-2">8</div>
             <div className="text-gray-600">{t('Games Published', 'ألعاب منشورة')}</div>
           </div>
           <div className="text-center">
@@ -414,6 +474,25 @@ function App() {
                     {t('Learn More', 'المزيد')}
                   </button>
                 </div>
+
+                {/* Screenshots */}
+                {game.screenshots.length > 0 && (
+                  <div className="mt-6 pt-6 border-t border-gray-100">
+                    <p className="text-sm font-medium text-gray-600 mb-3">
+                      {t('Screenshots', 'لقطات الشاشة')}
+                    </p>
+                    <div className="flex gap-3 overflow-x-auto pb-2">
+                      {game.screenshots.map((screenshot, idx) => (
+                        <img
+                          key={idx}
+                          src={screenshot}
+                          alt={`${t(game.titleEn, game.titleAr)} screenshot ${idx + 1}`}
+                          className="w-32 h-20 object-cover rounded-lg border border-gray-200"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           ))}
@@ -1024,7 +1103,7 @@ function App() {
           <div>
             <h4 className="text-lg font-semibold mb-4">{t('Our Games', 'ألعابنا')}</h4>
             <ul className="space-y-2">
-              {games.slice(0, 4).map((game) => (
+              {games.map((game) => (
                 <li key={game.id}>
                   <button
                     onClick={() => showGameDetails(game)}

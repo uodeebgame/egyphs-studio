@@ -1,0 +1,10 @@
+{
+  "studio": "Egyphs Entertainment",
+  "product_slug": "egyphs-studio",
+  "stage": "STAGE_5_RELEASE_PREFLIGHT",
+  "status": "PASSED",
+  "timestamp": "2026-12-05T14:44:57Z",
+  "git_sha": "8b9a82c",
+  "verified_at": "2026-12-05T14:44:57Z",
+  "artifacts": ["dist/index.html","dist/assets/index-DN69h76X.css","dist/assets/index-BL-OzkGq.js","public/catalog.json","public/app-ads.txt","public/privacy.html"]
+}

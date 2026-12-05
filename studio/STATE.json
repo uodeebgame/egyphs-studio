@@ -2,14 +2,14 @@
   "schema_version": 1,
   "studio": "Egyphs Entertainment",
   "product_slug": "egyphs-studio",
-  "current_stage": "STAGE_4_RUNTIME_TEST",
+  "current_stage": "STAGE_5_RELEASE_PREFLIGHT",
   "stages": {
     "STAGE_0_INTAKE": { "status": "PENDING", "receipt": null },
     "STAGE_1_DOCTOR": { "status": "PENDING", "receipt": null },
     "STAGE_2_AUDIT": { "status": "PASSED", "receipt": "studio/receipts/STAGE_2_AUDIT.json" },
     "STAGE_3_NATIVE_WIRING": { "status": "SKIPPED", "receipt": null },
-    "STAGE_4_RUNTIME_TEST": { "status": "PENDING", "receipt": null },
-    "STAGE_5_RELEASE_PREFLIGHT": { "status": "PENDING", "receipt": null },
+    "STAGE_4_RUNTIME_TEST": { "status": "PASSED", "receipt": "studio/receipts/STAGE_4_RUNTIME_TEST.json" },
+    "STAGE_5_RELEASE_PREFLIGHT": { "status": "PASSED", "receipt": "studio/receipts/STAGE_5_RELEASE_PREFLIGHT.json" },
     "STAGE_6_EXTERNAL_BOOTSTRAP": { "status": "PENDING", "receipt": null },
     "STAGE_7_RELEASE": { "status": "PENDING", "receipt": null }
   }
