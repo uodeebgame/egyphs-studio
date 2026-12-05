@@ -126,7 +126,7 @@ const games: Game[] = [
   },
   {
     id: 'agala-qoddam',
-    titleAr: 'أجالة قدام',
+    titleAr: 'عجلة قدام',
     titleEn: 'Agala Qoddam',
     category: 'Puzzle',
     description: 'Arabic-first offline traffic-puzzle game with 120+ solver-verified levels across 6 Egyptian districts. Test your traffic management skills with 3-star scoring, hints, undo, and IAP remove-ads.',
