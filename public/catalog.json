@@ -85,11 +85,11 @@
       "packageName": "com.egyphs.agalaqoddam",
       "title_en": "Agala Qoddam",
       "title_ar": "أجالة قدام",
-      "shortDesc_en": "A casual arcade game where players navigate obstacles to reach their goals.",
-      "shortDesc_ar": "لعبة أركيد عادية حيث يتنقل اللاعبون عبر العقبات لتحقيق أهدافهم.",
+      "shortDesc_en": "Arabic-first offline traffic-puzzle game with 120+ solver-verified levels across 6 Egyptian districts.",
+      "shortDesc_ar": "لعبة ألغاز المرور العربية الأولى ذات أكثر من 120 مستوى محلح وحاكم بست أحياء مصرية.",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.egyphs.agalaqoddam",
       "iconUrl": "/icons/agala-qoddam.png",
-      "category": "Casual / Arcade"
+      "category": "Games > Puzzle"
     }
   ]
 }

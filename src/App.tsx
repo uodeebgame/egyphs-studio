@@ -128,16 +128,16 @@ const games: Game[] = [
     id: 'agala-qoddam',
     titleAr: 'أجالة قدام',
     titleEn: 'Agala Qoddam',
-    category: 'Casual / Arcade',
-    description: 'A casual arcade game where players navigate obstacles to reach their goals.',
-    descriptionAr: 'لعبة أركيد عادية حيث يتنقل اللاعبون عبر العقبات لتحقيق أهدافهم.',
+    category: 'Puzzle',
+    description: 'Arabic-first offline traffic-puzzle game with 120+ solver-verified levels across 6 Egyptian districts. Test your traffic management skills with 3-star scoring, hints, undo, and IAP remove-ads.',
+    descriptionAr: 'لعبة ألغاز المرور العربية الأولى ذات أكثر من 120 مستوى محلح وحاكم بست أحياء مصرية. اختبر مهاراتك في إدارة المرور مع scoring بثلاث نجوم، والدو، وميزة الإلغاء، وإزالة الإعلانات عبر IAP.',
     playStoreId: 'com.egyphs.agalaqoddam',
     downloads: 'N/A',
     rating: 0,
     icon: '🚗',
     iconImage: '/icons/agala-qoddam.png',
     screenshots: ['/screenshots/agala-qoddam/agala-qoddam-1.png'],
-    features: ['Obstacle Navigation', 'Vehicle Selection', 'Level Progression', 'Arcade Action']
+    features: ['120+ Levels', '6 Egyptian Districts', '3-Star Scoring', 'Hints', 'Undo', 'Traffic Puzzle']
   }
 ];
 
@@ -571,7 +571,7 @@ function App() {
                         <img
                           src={screenshot}
                           alt={`${t(selectedGame.titleEn, selectedGame.titleAr)} screenshot ${index + 1}`}
-                          className="w-full h-auto object-cover max-h-[500px] aspect-[16/9]"
+                          className="w-full h-auto max-h-[500px] object-contain"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;
                             target.src =
@@ -581,7 +581,7 @@ function App() {
                       </div>
                     ))}
                     {selectedGame.screenshots.length === 0 && (
-                      <div className="bg-gray-200 rounded-2xl h-[360px] flex items-center justify-center text-gray-400 text-sm aspect-[16/9]">
+                      <div className="bg-gray-200 rounded-2xl h-[360px] flex items-center justify-center text-gray-400 text-sm">
                         {t('No screenshots available', 'لا توجد لقطات شاشة متاحة')}
                       </div>
                     )}
