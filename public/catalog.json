@@ -60,36 +60,36 @@
     },
     {
       "id": "tv-rescue",
-      "packageName": "com.mohammadallam.tvrescue",
+      "packageName": "com.egyphs.tvrescue.ynvecd",
       "title_en": "TV Rescue",
-      "title_ar": "إنقاذ التلفاز",
-      "shortDesc_en": "Rescue the TV from falling objects in this fast-paced arcade game.",
-      "shortDesc_ar": "أنقذ التلفاز من الأجسام المتساقطة في هذه اللعبة السريعة.",
-      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.tvrescue",
+      "title_ar": "TV Rescue",
+      "shortDesc_en": "Native Android TV system maintenance assistant. Scan, clean, and optimize your TV device in one tap.",
+      "shortDesc_ar": "مساعد صيانة لنظام أندرويد تي في. افحص ونظّف وحسّن جهازك بنقرة واحدة.",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.egyphs.tvrescue.ynvecd",
       "iconUrl": "/icons/tv-rescue.png",
-      "category": "Arcade"
+      "category": "TV Utility / System Maintenance"
     },
     {
       "id": "webtopia",
-      "packageName": "com.mohammadallam.webtopia",
+      "packageName": "com.egyphs.webtopia.qrcmrm",
       "title_en": "Webtopia",
-      "title_ar": "ويبتوبيا",
-      "shortDesc_en": "Build and manage your own web empire in this creative simulation game.",
-      "shortDesc_ar": "ابنِ وادير إمبراطوريتك على الويب في لعبة المحاكاة الإبداعية.",
-      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.webtopia",
+      "title_ar": "وبتوبيا",
+      "shortDesc_en": "Educational coding adventure game where Kai journeys through HTML, CSS, and JavaScript temples to defeat the Dark Bug.",
+      "shortDesc_ar": "لعبة مغامرة تعليمية في البرمجة حيث يكافح كاي عبر معابد HTML وCSS وJavaScript لهزيمة حشرة الظلام.",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.egyphs.webtopia.qrcmrm",
       "iconUrl": "/icons/webtopia.png",
-      "category": "Simulation"
+      "category": "Educational / Coding Adventure"
     },
     {
       "id": "agala-qoddam",
-      "packageName": "com.mohammadallam.agalaqoddam",
+      "packageName": "com.egyphs.agalaqoddam",
       "title_en": "Agala Qoddam",
-      "title_ar": "عجلة قدام",
-      "shortDesc_en": "A casual game that puts the most valuable things first.",
-      "shortDesc_ar": "لعبة عادية تضع الأشياء الأكثر قيمة في المقدمة.",
-      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.agalaqoddam",
+      "title_ar": "أجالة قدام",
+      "shortDesc_en": "A casual arcade game where players navigate obstacles to reach their goals.",
+      "shortDesc_ar": "لعبة أركيد عادية حيث يتنقل اللاعبون عبر العقبات لتحقيق أهدافهم.",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.egyphs.agalaqoddam",
       "iconUrl": "/icons/agala-qoddam.png",
-      "category": "Casual"
+      "category": "Casual / Arcade"
     }
   ]
 }
