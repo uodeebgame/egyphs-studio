@@ -175,11 +175,9 @@ function App() {
     if (clean === 'home') {
       setCurrentSection('home');
       setSelectedGame(null);
-      setSelectedPrivacyPolicy(null);
     } else if (clean === '/games') {
       setCurrentSection('games');
       setSelectedGame(null);
-      setSelectedPrivacyPolicy(null);
     } else if (clean.startsWith('/games/')) {
       const parts = clean.split('/');
       const id = parts[1];
@@ -187,30 +185,24 @@ function App() {
       if (subPath === 'privacy-policy') {
         const game = games.find((g) => g.id === id);
         setSelectedGame(game ?? null);
-        setSelectedPrivacyPolicy(game?.id ?? null);
         setCurrentSection(game ? 'privacy-policy' : 'games');
       } else {
         const game = games.find((g) => g.id === id);
         setSelectedGame(game ?? null);
         setCurrentSection(game ? 'game-details' : 'games');
-        setSelectedPrivacyPolicy(null);
       }
     } else if (clean === '/about') {
       setCurrentSection('about');
       setSelectedGame(null);
-      setSelectedPrivacyPolicy(null);
     } else if (clean === '/privacy' || clean === '/privacy-policy') {
       setCurrentSection('privacy');
       setSelectedGame(null);
-      setSelectedPrivacyPolicy(null);
     } else if (clean === '/contact') {
       setCurrentSection('contact');
       setSelectedGame(null);
-      setSelectedPrivacyPolicy(null);
     } else {
       setCurrentSection('home');
       setSelectedGame(null);
-      setSelectedPrivacyPolicy(null);
     }
   };
 
