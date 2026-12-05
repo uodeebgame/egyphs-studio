@@ -13,6 +13,7 @@ interface Game {
   downloads: string;
   rating: number;
   icon: string;
+  iconImage: string;
   screenshots: string[];
   features: string[];
 }
@@ -29,7 +30,8 @@ const games: Game[] = [
     downloads: '10,000+',
     rating: 4.5,
     icon: '🎬',
-    screenshots: ['/screenshots/film-arabi-1.svg', '/screenshots/film-arabi-2.svg'],
+    iconImage: '/icons/film-arabi.png',
+    screenshots: ['/screenshots/film-arabi-1.png', '/screenshots/film-arabi-2.png'],
     features: ['Arabic Cinema Trivia', 'Multiple Difficulty Levels', 'Offline Play', 'Achievement System']
   },
   {
@@ -43,7 +45,8 @@ const games: Game[] = [
     downloads: '5,000+',
     rating: 4.7,
     icon: '📚',
-    screenshots: ['/screenshots/better-english-1.svg', '/screenshots/better-english-2.svg'],
+    iconImage: '/icons/better-english.png',
+    screenshots: ['/screenshots/better-english-1.png', '/screenshots/better-english-2.png'],
     features: ['Grammar Lessons', 'Vocabulary Builder', 'Pronunciation Guide', 'Progress Tracking']
   },
   {
@@ -57,7 +60,8 @@ const games: Game[] = [
     downloads: '8,000+',
     rating: 4.3,
     icon: '🎭',
-    screenshots: ['/screenshots/movie-challenge-1.svg', '/screenshots/movie-challenge-2.svg'],
+    iconImage: '/icons/movie-challenge.png',
+    screenshots: ['/screenshots/movie-challenge-1.png', '/screenshots/movie-challenge-2.png'],
     features: ['International Movies', 'Actor Recognition', 'Movie Quotes', 'Leaderboards']
   },
   {
@@ -71,7 +75,8 @@ const games: Game[] = [
     downloads: '15,000+',
     rating: 4.6,
     icon: '👤',
-    screenshots: ['/screenshots/min-dah-1.svg', '/screenshots/min-dah-2.svg'],
+    iconImage: '/icons/min-dah.png',
+    screenshots: ['/screenshots/min-dah-1.png', '/screenshots/min-dah-2.png'],
     features: ['Celebrity Recognition', 'Historical Figures', 'Hint System', 'Daily Challenges']
   }
 ];
@@ -355,7 +360,11 @@ function App() {
             >
               <div className="p-8">
                 <div className="flex items-start space-x-4 mb-6" dir={isRTL ? 'rtl' : 'ltr'}>
-                  <div className="text-4xl">{game.icon}</div>
+                  <img
+                    src={game.iconImage}
+                    alt={t(game.titleEn, game.titleAr)}
+                    className="w-12 h-12 rounded-lg object-cover"
+                  />
                   <div className="flex-1">
                     <h3 className="text-xl font-bold text-gray-900 mb-2">
                       {t(game.titleEn, game.titleAr)}
@@ -433,7 +442,11 @@ function App() {
               <div className="grid md:grid-cols-2 gap-12">
                 <div>
                   <div className="flex items-center space-x-4 mb-6" dir={isRTL ? 'rtl' : 'ltr'}>
-                    <div className="text-6xl">{selectedGame.icon}</div>
+                    <img
+                      src={selectedGame.iconImage}
+                      alt={t(selectedGame.titleEn, selectedGame.titleAr)}
+                      className="w-16 h-16 rounded-lg object-cover"
+                    />
                     <div>
                       <h1 className="text-3xl font-bold text-gray-900 mb-2">
                         {t(selectedGame.titleEn, selectedGame.titleAr)}
@@ -778,7 +791,11 @@ function App() {
                     onClick={() => showPrivacyPolicy(game.id)}
                   >
                     <div className="flex items-center space-x-4 mb-4" dir={isRTL ? 'rtl' : 'ltr'}>
-                      <div className="text-3xl">{game.icon}</div>
+                      <img
+                        src={game.iconImage}
+                        alt={t(game.titleEn, game.titleAr)}
+                        className="w-10 h-10 rounded-lg object-cover"
+                      />
                       <div>
                         <h3 className="text-lg font-semibold text-gray-900">
                           {t(game.titleEn, game.titleAr)}

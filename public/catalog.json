@@ -11,7 +11,7 @@
       "shortDesc_en": "Arabic cinema trivia game with classic and modern films.",
       "shortDesc_ar": "لعبة ترفيهية عن السينما العربية بأفلام كلاسيكية وحديثة.",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.fylmrby",
-      "iconUrl": "",
+      "iconUrl": "/icons/film-arabi.png",
       "category": "Trivia"
     },
     {
@@ -22,7 +22,7 @@
       "shortDesc_en": "Guess famous personalities and celebrities in this character recognition game.",
       "shortDesc_ar": "خمن الشخصيات المشهورة والمشاهير في لعبة تمييز الشخصيات.",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.myndhblshkhsytlsh",
-      "iconUrl": "",
+      "iconUrl": "/icons/min-dah.png",
         "category": "Celebrity Quiz"
     },
     {
@@ -33,7 +33,7 @@
       "shortDesc_en": "International movie trivia covering Hollywood, Bollywood, and world cinema.",
       "shortDesc_ar": "أسئلة أفلام عالمية تغطي هوليوود وبوليوود والسينما العالمية.",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.moviechallenge",
-      "iconUrl": "",
+      "iconUrl": "/icons/movie-challenge.png",
       "category": "Trivia"
     },
     {
@@ -44,7 +44,7 @@
       "shortDesc_en": "Improve your English with grammar, vocabulary, and pronunciation quizzes.",
       "shortDesc_ar": "حسن لغتك الإنجليزية باختبارات قواعد ومفردات ونطق شاملة.",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mohammadallam.betterenglishapp",
-      "iconUrl": "",
+      "iconUrl": "/icons/better-english.png",
       "category": "Educational"
     }
   ]
